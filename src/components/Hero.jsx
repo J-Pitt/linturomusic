@@ -57,6 +57,15 @@ const RECENT_MIXES = [
 
 const FEATURED_VIDEOS = [
   {
+    id: 'minTech',
+    /** Shareable hash: linturomusic.com/#min-tech */
+    slug: 'min-tech',
+    title: 'Min tech',
+    subtitle: 'Visual mix · 60 min',
+    src: config.VIDEO_FILES.MIN_TECH,
+    poster: config.VIDEO_FILES.MIN_TECH_POSTER,
+  },
+  {
     id: 'alwaysMoving',
     /** Shareable hash: linturomusic.com/#always-moving */
     slug: 'always-moving',

@@ -107,6 +107,8 @@ export const config = {
     BROOKLYN_DUBS_POSTER: import.meta.env.VITE_VIDEO_BROOKLYN_DUBS_POSTER || 'https://linturomusic.s3.us-west-2.amazonaws.com/brooklyn-dubs-2.jpg',
     BRICK_ROOM: import.meta.env.VITE_VIDEO_BRICK_ROOM || 'https://linturomusic.s3.us-west-2.amazonaws.com/brick-room-2.mp4',
     BRICK_ROOM_POSTER: import.meta.env.VITE_VIDEO_BRICK_ROOM_POSTER || 'https://linturomusic.s3.us-west-2.amazonaws.com/brick-room-2.jpg',
+    MIN_TECH: import.meta.env.VITE_VIDEO_MIN_TECH || 'https://linturomusic.s3.us-west-2.amazonaws.com/min-tech.mp4',
+    MIN_TECH_POSTER: import.meta.env.VITE_VIDEO_MIN_TECH_POSTER || 'https://linturomusic.s3.us-west-2.amazonaws.com/min-tech.jpg',
     ALWAYS_MOVING: import.meta.env.VITE_VIDEO_ALWAYS_MOVING || 'https://linturomusic.s3.us-west-2.amazonaws.com/always-moving.mp4',
     ALWAYS_MOVING_POSTER: import.meta.env.VITE_VIDEO_ALWAYS_MOVING_POSTER || 'https://linturomusic.s3.us-west-2.amazonaws.com/always-moving.jpg',
     DOWNTEMPO: import.meta.env.VITE_VIDEO_DOWNTEMPO || 'https://linturomusic.s3.us-west-2.amazonaws.com/downtempo.mp4',
