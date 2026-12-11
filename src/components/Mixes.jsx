@@ -8,7 +8,7 @@ import SiteNav from './SiteNav'
 import VolumeControl from './VolumeControl'
 
 const MIXES = [
-  { id: 'windmillOfTime', title: 'Windmill of time', url: config.AUDIO_FILES.WINDMILL_OF_TIME },
+  { id: 'windmillOfTime', title: "Cruisin'", url: config.AUDIO_FILES.WINDMILL_OF_TIME },
   { id: 'loveItOrHateIt', title: 'Love it or hate it', url: config.AUDIO_FILES.LOVE_IT_OR_HATE_IT },
   { id: 'infinity', title: 'Infinity', url: config.AUDIO_FILES.INFINITY },
   { id: 'letsGetDown', title: "Let's Get Down", url: config.AUDIO_FILES.LETS_GET_DOWN },
