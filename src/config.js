@@ -58,6 +58,7 @@ export const config = {
     WALKING_BACKWARDS: import.meta.env.VITE_AUDIO_WALKING_BACKWARDS || 'https://linturomusic.s3.us-west-2.amazonaws.com/sets/walkingbackwards.mp3',
     FIRST_OF_JUNE: import.meta.env.VITE_AUDIO_FIRST_OF_JUNE || 'https://linturomusic.s3.us-west-2.amazonaws.com/sets/june1.mp3',
     MARCH_LIGHT: import.meta.env.VITE_AUDIO_MARCH_LIGHT || 'https://linturomusic.s3.us-west-2.amazonaws.com/sets/mar11.mp3',
+    WINDMILL_OF_TIME: import.meta.env.VITE_AUDIO_WINDMILL_OF_TIME || 'https://linturomusic.s3.us-west-2.amazonaws.com/sets/windmill-of-time.mp3',
   },
 
   // Video file URLs (obfuscated in production)
