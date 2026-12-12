@@ -57,6 +57,15 @@ const RECENT_MIXES = [
 
 const FEATURED_VIDEOS = [
   {
+    id: 'liveVideoSet',
+    /** Shareable hash: linturomusic.com/#live-video-set */
+    slug: 'live-video-set',
+    title: 'Live video set',
+    subtitle: 'DJ set · 61 min',
+    src: config.VIDEO_FILES.LIVE_VIDEO_SET,
+    poster: config.VIDEO_FILES.LIVE_VIDEO_SET_POSTER,
+  },
+  {
     id: 'windmillOfTime',
     /** Shareable hash: linturomusic.com/#windmill-of-time */
     slug: 'windmill-of-time',
