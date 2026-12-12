@@ -2,6 +2,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { SignalIcon } from '@heroicons/react/24/outline'
 
+const designs = (import.meta.env.DEV && import.meta.env.VITE_DESIGNS_ORIGIN) || 'https://linturodesigns.com'
+
 const HOME_LINKS = [
   { label: 'Videos', href: '#videos' },
   { label: 'Mixes', href: '#mixes' },
@@ -41,13 +43,10 @@ export default function SiteNav({ className = '' }) {
               </Link>
             ) : null}
             <a
-              href="https://linturodesigns.com"
-              className="inline-flex flex-col items-center justify-center px-2.5 sm:px-3 py-1.5 border border-hairline text-xs sm:text-sm uppercase tracking-[0.18em] text-paper hover:border-paper transition-colors"
+              href={`${designs}/shop`}
+              className="inline-flex items-center justify-center px-2.5 sm:px-3 py-1.5 border border-hairline text-xs sm:text-sm uppercase tracking-[0.18em] text-paper hover:border-paper transition-colors"
             >
               Shop
-              <span className="mt-0.5 text-[9px] sm:text-[10px] normal-case tracking-normal text-mute">
-                coming soon
-              </span>
             </a>
             <Link
               to="/live"
