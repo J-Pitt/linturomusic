@@ -44,9 +44,9 @@ export default function SiteNav({ className = '' }) {
             ) : null}
             <a
               href={`${designs}/shop`}
-              className="inline-flex items-center justify-center px-2.5 sm:px-3 py-1.5 border border-hairline text-xs sm:text-sm uppercase tracking-[0.18em] text-paper hover:border-paper transition-colors"
+              className="inline-flex min-h-11 items-center justify-center px-1 transition-opacity hover:opacity-80"
             >
-              Shop
+              <img src="/shop-wordmark.webp" alt="Shop" width="209" height="150" className="h-10 w-auto sm:h-12" />
             </a>
             <Link
               to="/live"
