@@ -5,14 +5,13 @@ import { SignalIcon } from '@heroicons/react/24/outline'
 const designs = (import.meta.env.DEV && import.meta.env.VITE_DESIGNS_ORIGIN) || 'https://linturodesigns.com'
 
 const HOME_LINKS = [
-  { label: 'Videos', href: '#videos' },
-  { label: 'Mixes', href: '#mixes' },
-  { label: 'About', href: '#about' },
-  { label: 'Book', href: '#contact' },
+  { label: 'Videos', href: '#videos', src: '/videos-wordmark.webp', width: 257 },
+  { label: 'Mixes', href: '#mixes', src: '/mixes-wordmark.webp', width: 256 },
+  { label: 'About', href: '#about', src: '/about-wordmark.webp', width: 252 },
+  { label: 'Book', href: '#contact', src: '/book-wordmark.webp', width: 250 },
 ]
 
 /**
- * Quiet shared chrome: small tag + sentence-case section links.
  * Live and Shop sit top-right as dedicated entries.
  * On non-home routes, hash links go to `/#section`.
  */
@@ -59,15 +58,21 @@ export default function SiteNav({ className = '' }) {
           </div>
           <nav
             aria-label="Page sections"
-            className="col-span-2 grid grid-cols-4 items-center gap-x-2 text-sm text-mute md:flex md:flex-wrap md:justify-end md:gap-x-5 md:ml-auto"
+            className="col-span-2 grid min-w-0 grid-cols-4 items-center gap-x-2 md:ml-auto md:gap-x-3 lg:gap-x-5"
           >
             {HOME_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={hrefFor(link.href)}
-                className="text-center md:text-left hover:text-paper transition-colors duration-200"
+                className="flex min-h-11 items-center justify-center transition-opacity hover:opacity-80"
               >
-                {link.label}
+                <img
+                  src={link.src}
+                  alt={link.label}
+                  width={link.width}
+                  height="150"
+                  className="h-10 w-auto object-contain sm:h-12"
+                />
               </a>
             ))}
           </nav>
