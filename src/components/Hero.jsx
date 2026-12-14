@@ -57,6 +57,15 @@ const RECENT_MIXES = [
 
 const FEATURED_VIDEOS = [
   {
+    id: 'deepTechLiveMix',
+    /** Shareable hash: linturomusic.com/#deep-tech-live-mix */
+    slug: 'deep-tech-live-mix',
+    title: 'deep tech live mix',
+    subtitle: 'DJ set · 31 min',
+    src: config.VIDEO_FILES.DEEP_TECH_LIVE_MIX,
+    poster: config.VIDEO_FILES.DEEP_TECH_LIVE_MIX_POSTER,
+  },
+  {
     id: 'liveVideoSet',
     /** Shareable hash: linturomusic.com/#live-video-set */
     slug: 'live-video-set',
