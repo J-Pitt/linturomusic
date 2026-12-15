@@ -61,9 +61,18 @@ const FEATURED_VIDEOS = [
     /** Shareable hash: linturomusic.com/#jam-sesh-w-delalu */
     slug: 'jam-sesh-w-delalu',
     title: 'Jam sesh w/ DeLaLu',
-    subtitle: 'DJ set · 27 min',
+    subtitle: 'DJ set · 37 min',
     src: config.VIDEO_FILES.JAM_SESH_DELALU,
     poster: config.VIDEO_FILES.JAM_SESH_DELALU_POSTER,
+  },
+  {
+    id: 'minimalDeepTech',
+    /** Shareable hash: linturomusic.com/#minimal-deep-tech */
+    slug: 'minimal-deep-tech',
+    title: 'Minimal / deep tech',
+    subtitle: 'DJ set · 27 min',
+    src: config.VIDEO_FILES.MINIMAL_DEEP_TECH,
+    poster: config.VIDEO_FILES.MINIMAL_DEEP_TECH_POSTER,
   },
   {
     id: 'deepTechLiveMix',

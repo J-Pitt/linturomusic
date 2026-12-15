@@ -110,6 +110,8 @@ export const config = {
     BRICK_ROOM_POSTER: import.meta.env.VITE_VIDEO_BRICK_ROOM_POSTER || 'https://linturomusic.s3.us-west-2.amazonaws.com/brick-room-2.jpg',
     JAM_SESH_DELALU: import.meta.env.VITE_VIDEO_JAM_SESH_DELALU || 'https://linturomusic.s3.us-west-2.amazonaws.com/jam-sesh-w-delalu.mp4',
     JAM_SESH_DELALU_POSTER: import.meta.env.VITE_VIDEO_JAM_SESH_DELALU_POSTER || 'https://linturomusic.s3.us-west-2.amazonaws.com/jam-sesh-w-delalu.jpg',
+    MINIMAL_DEEP_TECH: import.meta.env.VITE_VIDEO_MINIMAL_DEEP_TECH || 'https://linturomusic.s3.us-west-2.amazonaws.com/minimal-deep-tech.mp4',
+    MINIMAL_DEEP_TECH_POSTER: import.meta.env.VITE_VIDEO_MINIMAL_DEEP_TECH_POSTER || 'https://linturomusic.s3.us-west-2.amazonaws.com/minimal-deep-tech.jpg',
     DEEP_TECH_LIVE_MIX: import.meta.env.VITE_VIDEO_DEEP_TECH_LIVE_MIX || 'https://linturomusic.s3.us-west-2.amazonaws.com/deep-tech-live-mix.mp4',
     DEEP_TECH_LIVE_MIX_POSTER: import.meta.env.VITE_VIDEO_DEEP_TECH_LIVE_MIX_POSTER || 'https://linturomusic.s3.us-west-2.amazonaws.com/deep-tech-live-mix.jpg',
     LIVE_VIDEO_SET: import.meta.env.VITE_VIDEO_LIVE_VIDEO_SET || 'https://linturomusic.s3.us-west-2.amazonaws.com/live-video-set.mp4',
