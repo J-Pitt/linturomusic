@@ -57,6 +57,15 @@ const RECENT_MIXES = [
 
 const FEATURED_VIDEOS = [
   {
+    id: 'jamSeshDeLaLu',
+    /** Shareable hash: linturomusic.com/#jam-sesh-w-delalu */
+    slug: 'jam-sesh-w-delalu',
+    title: 'Jam sesh w/ DeLaLu',
+    subtitle: 'DJ set · 27 min',
+    src: config.VIDEO_FILES.JAM_SESH_DELALU,
+    poster: config.VIDEO_FILES.JAM_SESH_DELALU_POSTER,
+  },
+  {
     id: 'deepTechLiveMix',
     /** Shareable hash: linturomusic.com/#deep-tech-live-mix */
     slug: 'deep-tech-live-mix',
