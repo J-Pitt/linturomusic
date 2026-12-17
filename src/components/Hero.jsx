@@ -57,6 +57,24 @@ const RECENT_MIXES = [
 
 const FEATURED_VIDEOS = [
   {
+    id: 'liveCabinMixLinturo',
+    /** Shareable hash: linturomusic.com/#live-cabin-mix-linturo */
+    slug: 'live-cabin-mix-linturo',
+    title: 'Live Cabin Mix Linturo',
+    subtitle: 'DJ set · 31 min',
+    src: config.VIDEO_FILES.LIVE_CABIN_MIX_LINTURO,
+    poster: config.VIDEO_FILES.LIVE_CABIN_MIX_LINTURO_POSTER,
+  },
+  {
+    id: 'liveCabinMixDeLaLu',
+    /** Shareable hash: linturomusic.com/#live-cabin-mix-delalu */
+    slug: 'live-cabin-mix-delalu',
+    title: 'Live Cabin Mix DeLaLu',
+    subtitle: 'DJ set · 25 min',
+    src: config.VIDEO_FILES.LIVE_CABIN_MIX_DELALU,
+    poster: config.VIDEO_FILES.LIVE_CABIN_MIX_DELALU_POSTER,
+  },
+  {
     id: 'jamSeshDeLaLu',
     /** Shareable hash: linturomusic.com/#jam-sesh-w-delalu */
     slug: 'jam-sesh-w-delalu',
