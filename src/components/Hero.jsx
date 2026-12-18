@@ -57,6 +57,15 @@ const RECENT_MIXES = [
 
 const FEATURED_VIDEOS = [
   {
+    id: 'linturoCabinSet',
+    /** Shareable hash: linturomusic.com/#linturo-cabin-set */
+    slug: 'linturo-cabin-set',
+    title: 'Linturo Cabin Set',
+    subtitle: 'DJ set · 32 min',
+    src: config.VIDEO_FILES.LINTURO_CABIN_SET,
+    poster: config.VIDEO_FILES.LINTURO_CABIN_SET_POSTER,
+  },
+  {
     id: 'liveCabinMixLinturo',
     /** Shareable hash: linturomusic.com/#live-cabin-mix-linturo */
     slug: 'live-cabin-mix-linturo',
