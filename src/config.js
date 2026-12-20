@@ -108,6 +108,8 @@ export const config = {
     BROOKLYN_DUBS_POSTER: import.meta.env.VITE_VIDEO_BROOKLYN_DUBS_POSTER || 'https://linturomusic.s3.us-west-2.amazonaws.com/brooklyn-dubs-2.jpg',
     BRICK_ROOM: import.meta.env.VITE_VIDEO_BRICK_ROOM || 'https://linturomusic.s3.us-west-2.amazonaws.com/brick-room-2.mp4',
     BRICK_ROOM_POSTER: import.meta.env.VITE_VIDEO_BRICK_ROOM_POSTER || 'https://linturomusic.s3.us-west-2.amazonaws.com/brick-room-2.jpg',
+    LINTURO_STUDIO_LIVE_20261220: import.meta.env.VITE_VIDEO_LINTURO_STUDIO_LIVE_20261220 || 'https://linturomusic.s3.us-west-2.amazonaws.com/linturo-studio-live-2026-12-20.mp4',
+    LINTURO_STUDIO_LIVE_20261220_POSTER: import.meta.env.VITE_VIDEO_LINTURO_STUDIO_LIVE_20261220_POSTER || 'https://linturomusic.s3.us-west-2.amazonaws.com/linturo-studio-live-2026-12-20.jpg',
     LINTURO_CABIN_SET: import.meta.env.VITE_VIDEO_LINTURO_CABIN_SET || 'https://linturomusic.s3.us-west-2.amazonaws.com/linturo-cabin-set.mp4',
     LINTURO_CABIN_SET_POSTER: import.meta.env.VITE_VIDEO_LINTURO_CABIN_SET_POSTER || 'https://linturomusic.s3.us-west-2.amazonaws.com/linturo-cabin-set.jpg',
     LIVE_CABIN_MIX_LINTURO: import.meta.env.VITE_VIDEO_LIVE_CABIN_MIX_LINTURO || 'https://linturomusic.s3.us-west-2.amazonaws.com/live-cabin-mix-linturo.mp4',

@@ -57,6 +57,15 @@ const RECENT_MIXES = [
 
 const FEATURED_VIDEOS = [
   {
+    id: 'linturoStudioLive20261220',
+    /** Shareable hash: linturomusic.com/#linturo-studio-live-2026-12-20 */
+    slug: 'linturo-studio-live-2026-12-20',
+    title: 'Linturo Studio Live',
+    subtitle: 'DJ set · 14 min',
+    src: config.VIDEO_FILES.LINTURO_STUDIO_LIVE_20261220,
+    poster: config.VIDEO_FILES.LINTURO_STUDIO_LIVE_20261220_POSTER,
+  },
+  {
     id: 'linturoCabinSet',
     /** Shareable hash: linturomusic.com/#linturo-cabin-set */
     slug: 'linturo-cabin-set',
