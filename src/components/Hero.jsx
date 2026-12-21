@@ -57,6 +57,15 @@ const RECENT_MIXES = [
 
 const FEATURED_VIDEOS = [
   {
+    id: 'linturoDeLaLuB2B',
+    /** Shareable hash: linturomusic.com/#linturo-delalu-b2b */
+    slug: 'linturo-delalu-b2b',
+    title: 'Linturo DeLaLu B2B',
+    subtitle: 'DJ set · 15 min',
+    src: config.VIDEO_FILES.LINTURO_DELALU_B2B,
+    poster: config.VIDEO_FILES.LINTURO_DELALU_B2B_POSTER,
+  },
+  {
     id: 'linturoStudioLive20261220',
     /** Shareable hash: linturomusic.com/#linturo-studio-live-2026-12-20 */
     slug: 'linturo-studio-live-2026-12-20',
