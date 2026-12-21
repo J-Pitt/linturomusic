@@ -6,6 +6,7 @@ export const config = {
   
   // Audio file URLs (obfuscated in production)
   AUDIO_FILES: {
+    AROUND_WE_GO: import.meta.env.VITE_AUDIO_AROUND_WE_GO || 'https://linturomusic.s3.us-west-2.amazonaws.com/sets/around-we-go.mp3',
     SHADOWS: import.meta.env.VITE_AUDIO_SHADOWS || 'https://linturomusic.s3.us-west-2.amazonaws.com/shadows.WAV',
     DOWN_AGAIN: import.meta.env.VITE_AUDIO_DOWN_AGAIN || 'https://linturomusic.s3.us-west-2.amazonaws.com/downAgain.WAV',
     ETERNITY: import.meta.env.VITE_AUDIO_ETERNITY || 'https://linturomusic.s3.us-west-2.amazonaws.com/eternity.WAV',

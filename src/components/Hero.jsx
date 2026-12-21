@@ -9,12 +9,13 @@ import {
   ArrowsPointingInIcon,
 } from '@heroicons/react/24/outline'
 import { HeartIcon as HeartIconSolid } from '@heroicons/react/24/solid'
-import { useState, useRef, useEffect, useMemo } from 'react'
+import { useState, useRef, useEffect, useMemo, useCallback } from 'react'
 import { config } from '../config'
 import { formatCount, loadLikedIds, loadStats, recordPlay, toggleLike } from '../lib/stats'
 import { fetchPublishedLiveVideos } from '../lib/liveRecord'
 import { isTrapPageVideo } from '../lib/trapVideos'
 import VolumeControl from './VolumeControl'
+import NewestMix from './NewestMix'
 import SiteNav from './SiteNav'
 import RecordedVideo from './RecordedVideo'
 
@@ -403,6 +404,7 @@ const Hero = () => {
       FEATURED_VIDEOS[0].id
   )
   const audioRef = useRef(null)
+  const newestMixRef = useRef(null)
   const videoRef = useRef(null)
   const ytPlayerRef = useRef(null)
   const ytHostRef = useRef(null)
@@ -450,6 +452,7 @@ const Hero = () => {
 
   const syncAllVolumes = (v, m) => {
     applyMediaVolume(videoRef.current, v, m)
+    applyMediaVolume(newestMixRef.current, v, m)
     applyMediaVolume(audioRef.current, v, m)
     applyMediaVolume(overlayAudioRef.current, v, m)
   }
@@ -506,9 +509,20 @@ const Hero = () => {
 
   const audioUrls = Object.fromEntries(RECENT_MIXES.map((m) => [m.id, m.url]))
 
-  const scrollToVideos = () => {
-    document.getElementById('videos')?.scrollIntoView({ behavior: 'smooth' })
+  const scrollToNewestMix = () => {
+    document.getElementById('around-we-go')?.scrollIntoView({ behavior: 'smooth' })
   }
+
+  const pauseRecentMix = useCallback(() => {
+    audioRef.current?.pause()
+    setIsPlaying(false)
+    setShowControls(false)
+  }, [])
+
+  const pauseMixes = useCallback(() => {
+    newestMixRef.current?.pause()
+    pauseRecentMix()
+  }, [pauseRecentMix])
 
   const handleSeek = (e) => {
     if (!audioRef.current) return
@@ -579,10 +593,9 @@ const Hero = () => {
     }
 
     if (!switching && isPlaying) {
-      audioRef.current.pause()
-      setIsPlaying(false)
-      setShowControls(false)
+      pauseRecentMix()
     } else {
+      newestMixRef.current?.pause()
       videoRef.current?.pause()
       pauseYoutubeVisual()
       try {
@@ -628,6 +641,10 @@ const Hero = () => {
 
   useEffect(() => {
     const applyHash = () => {
+      if (window.location.hash === '#around-we-go') {
+        scrollToNewestMix()
+        return
+      }
       const video = featuredFromHash(window.location.hash)
       if (!video) return
       pendingHashScroll.current = true
@@ -717,11 +734,7 @@ const Hero = () => {
       pauseYoutubeVisual()
       return
     }
-    if (audioRef.current) {
-      audioRef.current.pause()
-      setIsPlaying(false)
-      setShowControls(false)
-    }
+    pauseMixes()
     videoRef.current?.pause()
     player.mute()
     const mix = ensureOverlayMix()
@@ -850,11 +863,7 @@ const Hero = () => {
                 stopHourClip()
                 return
               }
-              if (audioRef.current) {
-                audioRef.current.pause()
-                setIsPlaying(false)
-                setShowControls(false)
-              }
+              pauseMixes()
               videoRef.current?.pause()
               const mix = ensureOverlayMix()
               if (Math.abs((mix.currentTime || 0) - t) > 1.25) mix.currentTime = t
@@ -898,7 +907,7 @@ const Hero = () => {
       ytPlayerRef.current = null
       host.replaceChildren()
     }
-  }, [isYoutubeFeatured, featuredVideo.id, featuredVideo.youtubeId, featuredVideo.mixUrl])
+  }, [isYoutubeFeatured, featuredVideo.id, featuredVideo.youtubeId, featuredVideo.mixUrl, pauseMixes])
 
   const handleLike = async (id, event) => {
     event?.stopPropagation()
@@ -947,7 +956,7 @@ const Hero = () => {
           >
             <video
               ref={splashLogoRef}
-              className="splash-logo-video w-full h-auto block select-none"
+              className="splash-logo-video w-full h-auto aspect-video block select-none"
               src={config.VIDEO_FILES.LINTURO_SPLASH}
               poster={config.VIDEO_FILES.LINTURO_SPLASH_POSTER}
               muted
@@ -974,7 +983,7 @@ const Hero = () => {
           </motion.p>
           <motion.button
             type="button"
-            onClick={scrollToVideos}
+            onClick={scrollToNewestMix}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1, y: [0, 8, 0] }}
             transition={{
@@ -982,12 +991,25 @@ const Hero = () => {
               y: { duration: 2, repeat: Infinity, ease: 'easeInOut' },
             }}
             className="mt-12 p-2 border border-hairline text-mute hover:text-paper hover:border-mute transition-colors"
-            aria-label="Scroll to videos"
+            aria-label="Scroll to newest mix"
           >
             <ArrowDownIcon className="h-5 w-5" />
           </motion.button>
         </div>
       </section>
+
+      <NewestMix
+        audioRef={newestMixRef}
+        onPlay={() => {
+          pauseRecentMix()
+          videoRef.current?.pause()
+          pauseYoutubeVisual()
+        }}
+        volume={volume}
+        muted={muted}
+        onVolumeChange={handleVolumeChange}
+        onToggleMute={handleToggleMute}
+      />
 
       {/* Videos */}
       <section id="videos" className="bg-ink border-t border-hairline scroll-mt-4">
@@ -1107,11 +1129,7 @@ const Hero = () => {
                       className="w-full h-full object-contain bg-black"
                       onLoadedMetadata={(e) => applyMediaVolume(e.currentTarget, volume, muted)}
                       onPlay={() => {
-                        if (audioRef.current) {
-                          audioRef.current.pause()
-                          setIsPlaying(false)
-                          setShowControls(false)
-                        }
+                        pauseMixes()
                         pauseYoutubeVisual()
                         if (videoPlayCounted.current[featuredVideo.id]) return
                         videoPlayCounted.current[featuredVideo.id] = true
