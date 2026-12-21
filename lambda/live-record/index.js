@@ -29,7 +29,7 @@ function json(statusCode, body) {
 }
 
 const { loginAdmin, assertAuthorized } = require('./auth')
-const { hitStat, getStats } = require('./stats')
+const { hitStat, getStats, setExclusion } = require('./stats')
 const {
   subscribe,
   unsubscribe,
@@ -122,13 +122,15 @@ exports.handler = async (event) => {
       return json(200, session)
     }
 
+    const sourceIp = event.requestContext?.http?.sourceIp || event.requestContext?.identity?.sourceIp
     if (action === 'stats-hit') {
-      return json(200, await hitStat(body))
+      return json(200, await hitStat(body, sourceIp, header(event, 'user-agent')))
     }
 
-    if (action === 'stats') {
-      assertAuthorized(body)
-      return json(200, await getStats())
+    if (action === 'stats' || action === 'stats-exclusion') {
+      assertAuthorized({ accessToken: body.accessToken })
+      if (action === 'stats-exclusion') await setExclusion(sourceIp, body.excluded)
+      return json(200, await getStats(sourceIp))
     }
 
     if (action === 'presign') {

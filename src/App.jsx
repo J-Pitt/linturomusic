@@ -12,7 +12,6 @@ import Promo from './components/Promo'
 import Beatport from './components/Beatport'
 import FriendsGate from './components/FriendsGate'
 import Live from './components/Live'
-import Stats from './components/Stats'
 import Trap from './components/Trap'
 import Login from './components/Login'
 import Footer from './components/Footer'
@@ -23,6 +22,7 @@ import { mergeTrapVideos, trapVideoFromHash } from './lib/trapVideos'
 import './App.css'
 
 const BeatsPage = lazy(() => import('./beats/BeatsPage'))
+const Stats = lazy(() => import('./components/Stats'))
 
 const PROMO_HASHES = new Set(['live-oct-mix', 'brickroom', 'brick-room'])
 
@@ -98,10 +98,12 @@ function AppShell() {
     pathname === '/beatport' ||
     pathname === '/beats'
 
+  const track = pathname !== '/login' && pathname !== '/stats'
   useEffect(() => {
+    if (!track) return
     recordVisit()
     return watchTimeOnSite()
-  }, [])
+  }, [track])
 
   return (
     <div className="App">
@@ -170,7 +172,7 @@ function AppShell() {
             }
           />
           <Route path="/login" element={<Login />} />
-          <Route path="/stats" element={<Stats />} />
+          <Route path="/stats" element={<Suspense fallback={<p className="p-6">Loading stats…</p>}><Stats /></Suspense>} />
         </Routes>
       </main>
       {!hideFooter && <Footer />}

@@ -32,15 +32,13 @@ export default function SiteNav({ className = '' }) {
               className="h-28 w-auto object-contain md:h-32"
             />
           </Link>
-          <div className="shrink-0 justify-self-end md:order-last inline-flex items-center gap-3">
-            {isAuthenticated ? (
-              <Link
-                to="/stats"
-                className="text-xs uppercase tracking-[0.18em] text-mute hover:text-paper transition-colors"
-              >
-                Stats
-              </Link>
-            ) : null}
+          <div className="shrink-0 justify-self-end md:order-last inline-flex items-center gap-2 sm:gap-3">
+            <Link
+              to={isAuthenticated ? '/stats' : '/login'}
+              className="inline-flex items-center min-h-11 text-xs uppercase tracking-[0.14em] text-mute hover:text-paper focus-visible:text-paper transition-colors"
+            >
+              {isAuthenticated ? 'Stats' : 'Login'}
+            </Link>
             <a
               href={`${designs}/shop`}
               className="inline-flex min-h-11 items-center justify-center px-1 transition-opacity hover:opacity-80"

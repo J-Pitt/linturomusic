@@ -8,6 +8,7 @@
     "@aws-sdk/client-s3": "^3.758.0",
     "@aws-sdk/client-sesv2": "^3.758.0",
     "@aws-sdk/lib-dynamodb": "^3.758.0",
-    "@aws-sdk/s3-request-presigner": "^3.758.0"
+    "@aws-sdk/s3-request-presigner": "^3.758.0",
+    "geoip-country": "^5.0.202612190236"
   }
 }

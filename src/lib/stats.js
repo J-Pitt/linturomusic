@@ -75,10 +75,10 @@ export async function loadStats() {
 }
 
 export async function recordPlay(id, meta = {}) {
-  if (id) {
-    const kind = meta.kind === 'mix' ? 'mix' : 'video'
-    recordSiteEvent({ kind, id, title: meta.title || '' })
-  }
+  if (!id) return null
+  const kind = meta.kind === 'mix' ? 'mix' : 'video'
+  const counted = await recordSiteEvent({ kind, id, title: meta.title || '' })
+  if (counted !== true) return null
   if (!STAT_IDS.includes(id) || playedThisVisit.has(id)) return null
   playedThisVisit.add(id)
   try {

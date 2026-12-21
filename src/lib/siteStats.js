@@ -14,11 +14,17 @@ async function postStat(payload, onceKey) {
     const res = await fetch(LIVE_API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      keepalive: true,
       body: JSON.stringify({ action: 'stats-hit', ...payload }),
     })
     if (!res.ok) {
       if (onceKey) seen.delete(onceKey)
       return false
+    }
+    const result = await res.json()
+    if (result.excluded) {
+      if (onceKey) seen.delete(onceKey)
+      return 'excluded'
     }
     return true
   } catch {
@@ -27,15 +33,22 @@ async function postStat(payload, onceKey) {
   }
 }
 
+function referrerHost() {
+  if (!document.referrer) return ''
+  const host = new URL(document.referrer).hostname
+  return host === location.hostname ? '' : host
+}
+
 export async function recordSiteEvent({ kind, id, title, newBrowser }) {
   if (!id && kind !== 'visit') return false
-  const onceKey = kind === 'visit' ? 'visit' : `${kind}:${id}`
+  const onceKey = `${kind}:${id}`
   return postStat(
     {
       kind,
       id: id || '',
       title: title || '',
       newBrowser: Boolean(newBrowser),
+      ...(kind === 'visit' ? { referrer: referrerHost(), landing: location.pathname } : {}),
     },
     onceKey
   )
@@ -55,7 +68,7 @@ export function recordVisit() {
   }
   if (stored === day) return
   recordSiteEvent({ kind: 'visit', id: day, newBrowser: !seenBefore }).then((ok) => {
-    if (!ok) return
+    if (ok !== true) return
     try {
       localStorage.setItem('linturo-counted-visit', day)
       localStorage.setItem('linturo-browser-seen', '1')
@@ -134,22 +147,28 @@ export function watchTimeOnSite() {
     if (!visibleAt) visibleAt = Date.now()
   }
 
+  const onHide = () => flush(true)
   const timer = window.setInterval(() => flush(false), 30000)
   document.addEventListener('visibilitychange', onVisibility)
-  window.addEventListener('pagehide', () => flush(true))
+  window.addEventListener('pagehide', onHide)
 
   return () => {
     window.clearInterval(timer)
     document.removeEventListener('visibilitychange', onVisibility)
+    window.removeEventListener('pagehide', onHide)
   }
 }
 
-export async function loadSiteStats() {
+export async function loadSiteStats(excluded) {
   const accessToken = getAccessToken()
   const res = await fetch(LIVE_API_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ action: 'stats', accessToken }),
+    body: JSON.stringify({
+      action: typeof excluded === 'boolean' ? 'stats-exclusion' : 'stats',
+      accessToken,
+      excluded,
+    }),
   })
   const data = await res.json().catch(() => ({}))
   if (!res.ok) throw new Error(data.error || 'Could not load stats')
