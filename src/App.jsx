@@ -7,6 +7,7 @@ import Newsletter from './components/Newsletter'
 import Clips from './components/Clips'
 import Dub from './components/Dub'
 import Mixes from './components/Mixes'
+import TrackDialog from './components/TrackDialog'
 import Zoe from './components/Zoe'
 import Promo from './components/Promo'
 import Beatport from './components/Beatport'
@@ -92,6 +93,7 @@ function TrapHashRedirect() {
 function AppShell() {
   const pathname = useLocation().pathname.replace(/(.)\/+$/, '$1')
   const hideFooter =
+    pathname.startsWith('/track/') ||
     pathname === '/live' ||
     pathname === '/login' ||
     pathname === '/stats' ||
@@ -144,6 +146,7 @@ function AppShell() {
           <Route path="/clips" element={<Clips />} />
           <Route path="/dub" element={<Dub />} />
           <Route path="/sets" element={<Mixes />} />
+          <Route path="/track/:slug" element={<TrackDialog />} />
           <Route path="/zoe" element={<Zoe />} />
           <Route path="/promo" element={<Promo />} />
           <Route

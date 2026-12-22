@@ -1,0 +1,15 @@
+---
+description: Publish every public Linturo Music track and mix with a permanent shareable waveform player.
+alwaysApply: true
+---
+
+# Linturo Music releases
+
+For every new public audio track or DJ mix on linturomusic.com, unless explicitly instructed otherwise:
+
+- Confirm the recording and title. Preserve the original. Upload the streaming copy to Music media storage, never to the public Git repo. Verify public playback and byte-range seeking.
+- Register the URL in `src/config.js` and add one entry in `src/lib/tracks.js`. Keep IDs and published slugs stable even when titles or the featured mix change. Example: `https://linturomusic.com/track/around-we-go/`.
+- Add matching cover art and a waveform derived from the actual recording at `public/tracks/<slug>.jpg` and `public/tracks/<slug>.webp`. Use supplied artwork when available. Match the header color to the cover.
+- Use the shared track player and copy-link control wherever the recording is listed. Keep existing inline playback and navigation. Never expose gated or private media.
+- Direct links open the track modal with cover, title, Linturo, play/pause, seekable waveform, time, volume, copy link and recommendations. Attempt audible playback; when blocked, leave a clear one-tap Play button.
+- Build and check the track-specific static social preview. Test direct entry, sharing, seeking and playback on desktop and mobile. After publishing, verify the public link and return it to the user.

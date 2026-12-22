@@ -1,7 +1,9 @@
 import { fileURLToPath, URL } from 'node:url'
+import process from 'node:process'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { obfuscationPlugin } from './vite-obfuscation-plugin.js'
+import { trackPages } from './scripts/trackPages.js'
 
 function beatsProxy() {
   return {
@@ -13,7 +15,7 @@ function beatsProxy() {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), obfuscationPlugin()],
+  plugins: [react(), obfuscationPlugin(), trackPages()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src/beats', import.meta.url)),

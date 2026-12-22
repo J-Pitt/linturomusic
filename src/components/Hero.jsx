@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion as Motion } from 'framer-motion'
 import {
   ArrowDownIcon,
   ArrowDownTrayIcon,
@@ -11,11 +11,14 @@ import {
 import { HeartIcon as HeartIconSolid } from '@heroicons/react/24/solid'
 import { useState, useRef, useEffect, useMemo, useCallback } from 'react'
 import { config } from '../config'
+import { Link } from 'react-router-dom'
+import { recentMixes as RECENT_MIXES, newestMix, trackById, trackPath } from '../lib/tracks'
+import CopyTrackLink from './CopyTrackLink'
 import { formatCount, loadLikedIds, loadStats, recordPlay, toggleLike } from '../lib/stats'
 import { fetchPublishedLiveVideos } from '../lib/liveRecord'
 import { isTrapPageVideo } from '../lib/trapVideos'
 import VolumeControl from './VolumeControl'
-import NewestMix from './NewestMix'
+import MixPlayer from './MixPlayer'
 import SiteNav from './SiteNav'
 import RecordedVideo from './RecordedVideo'
 
@@ -42,19 +45,6 @@ function loadYouTubeApi() {
   })
   return youtubeApiPromise
 }
-
-const RECENT_MIXES = [
-  { id: 'loveItOrHateIt', title: 'Love it or hate it', url: config.AUDIO_FILES.LOVE_IT_OR_HATE_IT },
-  { id: 'progHouseSubmission', title: 'Progressive house submission mix', url: config.AUDIO_FILES.PROG_HOUSE_SUBMISSION },
-  { id: 'shadows', title: 'Shadows', url: config.AUDIO_FILES.SHADOWS },
-  { id: 'downAgain', title: 'Down Again', url: config.AUDIO_FILES.DOWN_AGAIN },
-  { id: 'eternity', title: 'Eternity', url: config.AUDIO_FILES.ETERNITY },
-  { id: 'theLight', title: 'The Light', url: config.AUDIO_FILES.THE_LIGHT },
-  { id: 'proud', title: 'Be proud of you', url: config.AUDIO_FILES.PROUD },
-  { id: 'theDeepestHouse', title: 'The Deepest House', url: config.AUDIO_FILES.THE_DEEPEST_HOUSE },
-  { id: 'recharge', title: 'Recharge', url: config.AUDIO_FILES.RECHARGE },
-  { id: 'reflections', title: 'Reflections', url: config.AUDIO_FILES.REFLECTIONS },
-]
 
 const FEATURED_VIDEOS = [
   {
@@ -507,10 +497,8 @@ const Hero = () => {
     }
   }
 
-  const audioUrls = Object.fromEntries(RECENT_MIXES.map((m) => [m.id, m.url]))
-
   const scrollToNewestMix = () => {
-    document.getElementById('around-we-go')?.scrollIntoView({ behavior: 'smooth' })
+    document.getElementById(newestMix.slug)?.scrollIntoView({ behavior: 'smooth' })
   }
 
   const pauseRecentMix = useCallback(() => {
@@ -582,7 +570,7 @@ const Hero = () => {
           setShowControls(false)
         })
 
-        audioRef.current.src = audioUrls[setType]
+        audioRef.current.src = config.AUDIO_FILES[trackById[setType].audio]
         await audioRef.current.load()
         applyMediaVolume(audioRef.current, volume, muted)
       } catch {
@@ -641,7 +629,7 @@ const Hero = () => {
 
   useEffect(() => {
     const applyHash = () => {
-      if (window.location.hash === '#around-we-go') {
+      if (window.location.hash === `#${newestMix.slug}`) {
         scrollToNewestMix()
         return
       }
@@ -946,7 +934,7 @@ const Hero = () => {
         <SiteNav />
 
         <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 pb-16 pt-4">
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.9 }}
@@ -972,16 +960,16 @@ const Hero = () => {
               aria-hidden="true"
               onContextMenu={(e) => e.preventDefault()}
             />
-          </motion.div>
-          <motion.p
+          </Motion.div>
+          <Motion.p
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.35 }}
             className="mt-6 text-xs sm:text-sm uppercase tracking-[0.28em] text-mute"
           >
             NYC/Brooklyn DJ
-          </motion.p>
-          <motion.button
+          </Motion.p>
+          <Motion.button
             type="button"
             onClick={scrollToNewestMix}
             initial={{ opacity: 0 }}
@@ -994,22 +982,34 @@ const Hero = () => {
             aria-label="Scroll to newest mix"
           >
             <ArrowDownIcon className="h-5 w-5" />
-          </motion.button>
+          </Motion.button>
         </div>
       </section>
 
-      <NewestMix
-        audioRef={newestMixRef}
-        onPlay={() => {
-          pauseRecentMix()
-          videoRef.current?.pause()
-          pauseYoutubeVisual()
-        }}
-        volume={volume}
-        muted={muted}
-        onVolumeChange={handleVolumeChange}
-        onToggleMute={handleToggleMute}
-      />
+      <section id={newestMix.slug} aria-labelledby="newest-mix-title" className="bg-ink border-t border-hairline scroll-mt-4">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <div className="mb-6 flex items-center justify-between gap-2">
+            <h2 id="newest-mix-title" className="text-xl sm:text-2xl font-medium text-paper">
+              <span className="text-mute">Newest Mix - </span>
+              <Link to={trackPath(newestMix)} state={{ fromList: true }} className="hover:underline">{newestMix.title}</Link>
+            </h2>
+            <CopyTrackLink track={newestMix} />
+          </div>
+          <MixPlayer
+            track={newestMix}
+            audioRef={newestMixRef}
+            onPlay={() => {
+              pauseRecentMix()
+              videoRef.current?.pause()
+              pauseYoutubeVisual()
+            }}
+            volume={volume}
+            muted={muted}
+            onVolumeChange={handleVolumeChange}
+            onToggleMute={handleToggleMute}
+          />
+        </div>
+      </section>
 
       {/* Videos */}
       <section id="videos" className="bg-ink border-t border-hairline scroll-mt-4">
@@ -1182,6 +1182,7 @@ const Hero = () => {
                 ) : null}
               </div>
               <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+                {featuredVideo.mixUrl && <CopyTrackLink track={trackById[featuredVideo.id]} />}
                 <VolumeControl
                   volume={volume}
                   muted={muted}
@@ -1259,7 +1260,7 @@ const Hero = () => {
               return (
                 <div
                   key={mix.id}
-                  className={`flex items-center gap-3 px-3 py-3 border transition-colors ${
+                  className={`flex items-center gap-2 px-3 py-1 border transition-colors ${
                     playing
                       ? 'border-paper bg-white/[0.04]'
                       : 'border-hairline hover:border-mute/60'
@@ -1269,7 +1270,7 @@ const Hero = () => {
                     type="button"
                     onClick={() => handleAudioToggle(mix.id)}
                     disabled={loading}
-                    className="flex items-center gap-3 min-w-0 flex-1 text-left disabled:opacity-60"
+                    className="grid place-items-center w-10 h-10 shrink-0 -ml-2 disabled:opacity-60"
                     aria-label={playing ? `Pause ${mix.title}` : `Play ${mix.title}`}
                   >
                     {loading ? (
@@ -1279,14 +1280,11 @@ const Hero = () => {
                     ) : (
                       <PlayIcon className="w-4 h-4 shrink-0 text-mute" />
                     )}
-                    <span
-                      className={`truncate text-sm sm:text-base ${
-                        playing ? 'text-paper' : 'text-mute'
-                      }`}
-                    >
-                      {mix.title}
-                    </span>
                   </button>
+                  <Link to={trackPath(mix)} state={{ fromList: true }} className={`flex-1 truncate py-2 text-sm sm:text-base hover:text-paper hover:underline ${playing ? 'text-paper' : 'text-mute'}`}>
+                    {mix.title}
+                  </Link>
+                  <CopyTrackLink track={mix} />
                   {SHOW_PLAY_COUNTS && (
                     <span className="text-[11px] sm:text-xs tabular-nums text-mute shrink-0">
                       {formatCount(mixStats.plays)}
@@ -1312,7 +1310,7 @@ const Hero = () => {
           </div>
 
           {showControls && currentMix && (
-            <motion.div
+            <Motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               className="mt-4 p-4 border border-hairline"
@@ -1335,7 +1333,7 @@ const Hero = () => {
                   onToggleMute={handleToggleMute}
                 />
               </div>
-            </motion.div>
+            </Motion.div>
           )}
 
           {audioError && (

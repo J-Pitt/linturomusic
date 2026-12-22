@@ -1,56 +1,13 @@
-import { motion } from 'framer-motion'
+import { motion as Motion } from 'framer-motion'
 import { useState, useRef, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeftIcon, PauseIcon, PlayIcon } from '@heroicons/react/24/outline'
 import { config } from '../config'
+import { archiveMixes as MIXES, trackById, trackPath } from '../lib/tracks'
+import CopyTrackLink from './CopyTrackLink'
 import { recordPlay } from '../lib/stats'
 import SiteNav from './SiteNav'
 import VolumeControl from './VolumeControl'
-
-const MIXES = [
-  { id: 'windmillOfTime', title: "Cruisin'", url: config.AUDIO_FILES.WINDMILL_OF_TIME },
-  { id: 'loveItOrHateIt', title: 'Love it or hate it', url: config.AUDIO_FILES.LOVE_IT_OR_HATE_IT },
-  { id: 'infinity', title: 'Infinity', url: config.AUDIO_FILES.INFINITY },
-  { id: 'letsGetDown', title: "Let's Get Down", url: config.AUDIO_FILES.LETS_GET_DOWN },
-  { id: 'echoes', title: 'Echoes', url: config.AUDIO_FILES.ECHOES },
-  { id: 'summerHeat', title: 'Summer Heat', url: config.AUDIO_FILES.SUMMER_HEAT },
-  { id: 'colors', title: 'Colors', url: config.AUDIO_FILES.COLORS },
-  { id: 'takingOff', title: 'Taking Off', url: config.AUDIO_FILES.TAKING_OFF },
-  { id: 'springShowers', title: 'Spring Showers', url: config.AUDIO_FILES.SET7 },
-  { id: 'nightSkies', title: 'Night Skies', url: config.AUDIO_FILES.SET2 },
-  { id: 'deepHaus', title: 'Deep Haus', url: config.AUDIO_FILES.SET4 },
-  { id: 'minimalHaus', title: 'Minimal Haus', url: config.AUDIO_FILES.SET5 },
-  { id: 'summerRays', title: 'Summer Rays', url: config.AUDIO_FILES.SET6 },
-  { id: 'summerSessions', title: 'Summer Sessions', url: config.AUDIO_FILES.SUMMER_SESSIONS },
-  { id: 'organicHouse', title: 'Organic House', url: config.AUDIO_FILES.ORGANIC_HOUSE },
-  { id: 'lastOfPastel', title: 'Last of Pastel', url: config.AUDIO_FILES.LAST_OF_PASTEL },
-  { id: 'raindrops', title: 'Raindrops Are Falling', url: config.AUDIO_FILES.RAINDROPS },
-  { id: 'midsummerDepths', title: 'Midsummer Depths', url: config.AUDIO_FILES.MIDSUMMER_DEPTHS },
-  { id: 'horizonLine', title: 'Horizon Line', url: config.AUDIO_FILES.HORIZON_LINE },
-  { id: 'getSome3', title: 'Get Some III', url: config.AUDIO_FILES.GET_SOME_3 },
-  { id: 'closedCircuit', title: 'Closed Circuit', url: config.AUDIO_FILES.CLOSED_CIRCUIT },
-  { id: 'moonlitSkies', title: 'Moonlit Skies', url: config.AUDIO_FILES.MOONLIT_SKIES },
-  { id: 'secondProgression', title: 'Second Progression', url: config.AUDIO_FILES.SECOND_PROGRESSION },
-  { id: 'getSome', title: 'Get Some', url: config.AUDIO_FILES.GET_SOME },
-  { id: 'augustBloom', title: 'August Bloom', url: config.AUDIO_FILES.AUGUST_BLOOM },
-  { id: 'julyHouse', title: 'July House', url: config.AUDIO_FILES.JULY_HOUSE },
-  { id: 'juneTech', title: 'June Tech', url: config.AUDIO_FILES.JUNE_TECH },
-  { id: 'uptempoHouse', title: 'Uptempo House', url: config.AUDIO_FILES.UPTEMPO_HOUSE },
-  { id: 'earlyMay', title: 'Early May', url: config.AUDIO_FILES.EARLY_MAY },
-  { id: 'lowLight', title: 'Low Light', url: config.AUDIO_FILES.LOW_LIGHT },
-  { id: 'thirdProgression', title: 'Third Progression', url: config.AUDIO_FILES.THIRD_PROGRESSION },
-  { id: 'juneHouse', title: 'June House', url: config.AUDIO_FILES.JUNE_HOUSE },
-  { id: 'softProgression', title: 'Soft Progression', url: config.AUDIO_FILES.SOFT_PROGRESSION },
-  { id: 'slowReturn', title: 'Slow Return', url: config.AUDIO_FILES.SLOW_RETURN },
-  { id: 'minimalOrganic', title: 'Minimal Organic', url: config.AUDIO_FILES.MINIMAL_ORGANIC },
-  { id: 'theLongClimb', title: 'The Long Climb', url: config.AUDIO_FILES.THE_LONG_CLIMB },
-  { id: 'theSkyCalls', title: 'The Sky Calls', url: config.AUDIO_FILES.THE_SKY_CALLS },
-  { id: 'futureSmiles', title: 'Future Smiles', url: config.AUDIO_FILES.FUTURE_SMILES },
-  { id: 'groundBeneath', title: 'The Ground Beneath You', url: config.AUDIO_FILES.GROUND_BENEATH },
-  { id: 'walkingBackwards', title: 'Walking Backwards', url: config.AUDIO_FILES.WALKING_BACKWARDS },
-  { id: 'firstOfJune', title: 'First of June', url: config.AUDIO_FILES.FIRST_OF_JUNE },
-  { id: 'marchLight', title: 'March Light', url: config.AUDIO_FILES.MARCH_LIGHT },
-]
 
 const Mixes = () => {
   const [currentSet, setCurrentSet] = useState(null)
@@ -65,8 +22,6 @@ const Mixes = () => {
   const lastVolumeRef = useRef(1)
   const audioRef = useRef(null)
   const navigate = useNavigate()
-
-  const audioUrls = Object.fromEntries(MIXES.map((m) => [m.id, m.url]))
 
   const handleSeek = (e) => {
     if (!audioRef.current) return
@@ -135,7 +90,7 @@ const Mixes = () => {
           setShowControls(false)
         })
 
-        audioRef.current.src = audioUrls[setType]
+        audioRef.current.src = config.AUDIO_FILES[trackById[setType].audio]
         audioRef.current.volume = muted ? 0 : volume
         audioRef.current.muted = muted
         await audioRef.current.load()
@@ -213,7 +168,7 @@ const Mixes = () => {
           Home
         </button>
 
-        <motion.div
+        <Motion.div
           className="max-w-5xl mx-auto"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -226,7 +181,7 @@ const Mixes = () => {
           </p>
 
           {showControls && currentMix && (
-            <motion.div
+            <Motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               className="mb-6 p-4 border border-hairline"
@@ -249,7 +204,7 @@ const Mixes = () => {
                   onToggleMute={handleToggleMute}
                 />
               </div>
-            </motion.div>
+            </Motion.div>
           )}
 
           {audioError && (
@@ -265,34 +220,39 @@ const Mixes = () => {
               const number = String(index + 1).padStart(2, '0')
 
               return (
-                <button
+                <div
                   key={mix.id}
-                  type="button"
-                  onClick={() => handleAudioToggle(mix.id)}
-                  disabled={loading}
-                  className={`flex items-center gap-3 px-3 py-3 border text-left transition-colors disabled:opacity-60 ${
+                  className={`flex items-center gap-2 px-3 py-1 border text-left transition-colors ${
                     playing
                       ? 'border-paper bg-white/[0.04]'
                       : 'border-hairline hover:border-mute/60'
                   }`}
-                  aria-label={playing ? `Pause ${mix.title}` : `Play ${mix.title}`}
                 >
                   <span className="tabular-nums text-xs text-mute shrink-0 w-6">{number}</span>
-                  {loading ? (
-                    <div className="animate-spin rounded-full h-4 w-4 border-b border-paper shrink-0" />
-                  ) : playing ? (
-                    <PauseIcon className="w-4 h-4 shrink-0 text-paper" />
-                  ) : (
-                    <PlayIcon className="w-4 h-4 shrink-0 text-mute" />
-                  )}
-                  <span className={`truncate text-sm sm:text-base ${playing ? 'text-paper' : 'text-mute'}`}>
+                  <button
+                    type="button"
+                    onClick={() => handleAudioToggle(mix.id)}
+                    disabled={loading}
+                    aria-label={playing ? `Pause ${mix.title}` : `Play ${mix.title}`}
+                    className="grid place-items-center w-10 h-10 shrink-0 disabled:opacity-60"
+                  >
+                    {loading ? (
+                      <div className="animate-spin rounded-full h-4 w-4 border-b border-paper" />
+                    ) : playing ? (
+                      <PauseIcon className="w-4 h-4 text-paper" />
+                    ) : (
+                      <PlayIcon className="w-4 h-4 text-mute" />
+                    )}
+                  </button>
+                  <Link to={trackPath(mix)} state={{ fromList: true }} className={`flex-1 truncate py-2 text-sm sm:text-base hover:text-paper hover:underline ${playing ? 'text-paper' : 'text-mute'}`}>
                     {mix.title}
-                  </span>
-                </button>
+                  </Link>
+                  <CopyTrackLink track={mix} />
+                </div>
               )
             })}
           </div>
-        </motion.div>
+        </Motion.div>
       </div>
     </section>
   )
